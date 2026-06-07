@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod *)",
+      "Bash(go build *)",
+      "Bash(GOOS=windows go vet *)",
+      "Bash(timeout 4 /tmp/netstar)",
+      "Bash(curl -s http://127.0.0.1:9900/)",
+      "Bash(curl -s http://127.0.0.1:9900/api/connections)",
+      "Bash(python3 -m json.tool)",
+      "Bash(kill %1)",
+      "Bash(wait)",
+      "Bash(pkill -f \"/tmp/netstar\")"
+    ]
+  }
+}

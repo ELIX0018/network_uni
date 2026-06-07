@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetStar - Network Constellation</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 28 28">
+                    <circle cx="14" cy="14" r="6" fill="#00d4ff" opacity="0.9"/>
+                    <circle cx="14" cy="14" r="10" fill="none" stroke="#00d4ff" stroke-width="0.5" opacity="0.4"/>
+                    <circle cx="14" cy="14" r="13" fill="none" stroke="#00d4ff" stroke-width="0.3" opacity="0.2"/>
+                </svg>
+                <span class="title">NetStar</span>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Connections</span>
+                    <span class="stat-value" id="conn-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Inbound</span>
+                    <span class="stat-value" id="in-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Outbound</span>
+                    <span class="stat-value" id="out-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Processes</span>
+                    <span class="stat-value" id="proc-count">0</span>
+                </div>
+            </div>
+            <div class="controls">
+                <div class="speed-control">
+                    <span class="speed-ctrl-label">Orbit</span>
+                    <input type="range" id="orbit-speed-slider" min="1" max="100" value="20" class="slider-sm">
+                    <span class="speed-ctrl-value" id="orbit-speed-value">0.2x</span>
+                </div>
+                <button class="btn" id="btn-pause" title="Pause/Resume">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <rect x="3" y="2" width="4" height="12" rx="1"/>
+                        <rect x="9" y="2" width="4" height="12" rx="1"/>
+                    </svg>
+                </button>
+                <button class="btn" id="btn-history" title="History Mode">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="8" cy="8" r="6"/>
+                        <polyline points="8,4 8,8 11,10"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <canvas id="starmap"></canvas>
+
+        <div class="tooltip" id="tooltip" style="display:none;">
+            <div class="tooltip-process" id="tip-process"></div>
+            <div class="tooltip-row"><span class="tooltip-label">Local</span><span id="tip-local"></span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Remote</span><span id="tip-remote"></span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Protocol</span><span id="tip-proto"></span></div>
+            <div class="tooltip-row"><span class="tooltip-label">State</span><span id="tip-state"></span></div>
+            <div class="tooltip-row"><span class="tooltip-label">Direction</span><span id="tip-dir"></span></div>
+        </div>
+
+        <div class="timeline-container" id="timeline-container" style="display:none;">
+            <div class="timeline-header">
+                <span class="timeline-title">History Playback</span>
+                <div class="timeline-controls">
+                    <button class="btn-sm" id="btn-rewind" title="Rewind">⏪</button>
+                    <button class="btn-sm" id="btn-play" title="Play/Pause">▶</button>
+                    <button class="btn-sm" id="btn-forward" title="Forward">⏩</button>
+                    <span class="speed-label" id="speed-label">1x</span>
+                    <button class="btn-sm" id="btn-close-history" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="timeline-track">
+                <input type="range" id="timeline-slider" min="0" max="100" value="100" class="slider">
+                <div class="timeline-labels">
+                    <span id="time-start">--:--</span>
+                    <span id="time-current">--:--</span>
+                    <span id="time-end">--:--</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#00ff88;"></span>LISTEN</div>
+            <div class="legend-item"><span class="dot" style="background:#00d4ff;"></span>ESTABLISHED</div>
+            <div class="legend-item"><span class="dot" style="background:#ffaa00;"></span>TIME_WAIT</div>
+            <div class="legend-item"><span class="dot" style="background:#ff4466;"></span>CLOSE_WAIT</div>
+            <div class="legend-item"><span class="dot" style="background:#aa66ff;"></span>FIN_WAIT</div>
+            <div class="legend-item"><span class="dot" style="background:#ffdd00;"></span>SYN_SENT</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
